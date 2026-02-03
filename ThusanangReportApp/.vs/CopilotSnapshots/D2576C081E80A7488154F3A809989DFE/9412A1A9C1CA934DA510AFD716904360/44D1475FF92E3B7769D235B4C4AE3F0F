@@ -1,0 +1,628 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using ThusanangReportApp.Data;
+using ThusanangReportApp.Domain;
+using ThusanangReportApp.Services;
+
+namespace ThusanangReportApp.Forms
+{
+    // Events page: search, sort, filter, recommendations, recently viewed (stack), priority queue, notifications queue
+    public partial class EventsForm : Form
+    {
+        private TextBox txtSearch;
+        private ComboBox cbCategory;
+        private DateTimePicker dtpDate;
+        private CheckBox chkDate;
+        private ComboBox cbSort;
+        private ListView lvEvents;
+        private ListBox lbRecommendations;
+        private ListView lvPriorityEvents;
+        private TextBox txtNotifications;
+        private Button btnBack;
+        private Button btnSearch;
+        private Button btnRefresh;
+        private Panel pnlTop;
+        private Panel pnlMain;
+        private Panel pnlRight;
+        private ListBox lbRecent;
+        
+        private RecommendationService recService;
+
+        public EventsForm()
+        {
+            recService = new RecommendationService();
+            InitializeComponent();
+            InitializeCustomComponents();
+        }
+
+        private void InitializeCustomComponents()
+        {
+            UIStyles.ApplyGradientBackground(this);
+
+            CreateTopPanel();
+            CreateMainPanel();
+            SetupEventHandlers();
+            
+            LoadInitialData();
+        }
+
+        private void CreateTopPanel()
+        {
+            pnlTop = new Panel();
+            pnlTop.Dock = DockStyle.Top;
+            pnlTop.Height = 80;
+
+            var lblSearch = new Label();
+            lblSearch.Text = "Search:";
+            lblSearch.Location = new Point(10, 28);
+            lblSearch.AutoSize = true;
+            UIStyles.StyleBodyLabel(lblSearch);
+
+            txtSearch = new TextBox();
+            txtSearch.Location = new Point(70, 24);
+            txtSearch.Width = 300;
+
+            var lblCat = new Label();
+            lblCat.Text = "Category:";
+            lblCat.Location = new Point(390, 28);
+            lblCat.AutoSize = true;
+            UIStyles.StyleBodyLabel(lblCat);
+
+            cbCategory = new ComboBox();
+            cbCategory.Location = new Point(460, 24);
+            cbCategory.Width = 150;
+            cbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+
+            chkDate = new CheckBox();
+            chkDate.Text = "Filter by date";
+            chkDate.Location = new Point(630, 26);
+            chkDate.AutoSize = true;
+
+            dtpDate = new DateTimePicker();
+            dtpDate.Location = new Point(730, 24);
+            dtpDate.Width = 130;
+            dtpDate.Format = DateTimePickerFormat.Short;
+            dtpDate.Enabled = false;
+
+            cbSort = new ComboBox();
+            cbSort.Location = new Point(10, 50);
+            cbSort.Width = 200;
+            cbSort.Items.Add("Sort by Date (asc)");
+            cbSort.Items.Add("Sort by Date (desc)");
+            cbSort.Items.Add("Sort by Name (A-Z)");
+            cbSort.Items.Add("Sort by Category");
+            cbSort.Items.Add("Sort by Priority");
+            cbSort.SelectedIndex = 0;
+
+            btnSearch = new Button();
+            btnSearch.Text = "Search";
+            btnSearch.Location = new Point(880, 22);
+            btnSearch.Size = new Size(80, 28);
+            UIStyles.StylePrimaryButton(btnSearch);
+
+            btnRefresh = new Button();
+            btnRefresh.Text = "Refresh";
+            btnRefresh.Location = new Point(970, 22);
+            btnRefresh.Size = new Size(80, 28);
+            UIStyles.StyleGreyButton(btnRefresh);
+
+            pnlTop.Controls.Add(lblSearch);
+            pnlTop.Controls.Add(txtSearch);
+            pnlTop.Controls.Add(lblCat);
+            pnlTop.Controls.Add(cbCategory);
+            pnlTop.Controls.Add(chkDate);
+            pnlTop.Controls.Add(dtpDate);
+            pnlTop.Controls.Add(cbSort);
+            pnlTop.Controls.Add(btnSearch);
+            pnlTop.Controls.Add(btnRefresh);
+
+            this.Controls.Add(pnlTop);
+        }
+
+        private void CreateMainPanel()
+        {
+            pnlMain = new Panel();
+            pnlMain.Dock = DockStyle.Fill;
+            pnlMain.Padding = new Padding(10);
+
+            CreateEventsListView();
+            CreateRightPanel();
+
+            pnlMain.Controls.Add(pnlRight);
+            pnlMain.Controls.Add(lvEvents);
+            this.Controls.Add(pnlMain);
+        }
+
+        private void CreateEventsListView()
+        {
+            lvEvents = new ListView();
+            lvEvents.View = View.Details;
+            lvEvents.FullRowSelect = true;
+            lvEvents.Dock = DockStyle.Left;
+            lvEvents.Width = 650;
+            
+            lvEvents.Columns.Add("Title", 280);
+            lvEvents.Columns.Add("Date", 120);
+            lvEvents.Columns.Add("Category", 120);
+            lvEvents.Columns.Add("Location", 130);
+        }
+
+        private void CreateRightPanel()
+        {
+            pnlRight = new Panel();
+            pnlRight.Dock = DockStyle.Fill;
+            pnlRight.Padding = new Padding(10);
+
+            // Add sections in CORRECT order from TOP to BOTTOM
+            CreatePriorityEventsSection();   // First (top)
+            CreateNotificationsSection();    // Second
+            CreateRecommendationsSection();  // Third
+            CreateRecentlyViewedSection();   // Fourth
+            CreateBackButton();              // Last (bottom)
+        }
+
+        private void CreatePriorityEventsSection()
+        {
+            var lblPriority = new Label();
+            lblPriority.Text = "🔥 High Priority Events";
+            lblPriority.Dock = DockStyle.Top;
+            lblPriority.Height = 25;
+            UIStyles.StyleBodyLabel(lblPriority);
+            lblPriority.Font = new Font(lblPriority.Font, FontStyle.Bold);
+            lblPriority.ForeColor = Color.DarkRed;
+
+            lvPriorityEvents = new ListView();
+            lvPriorityEvents.View = View.Details;
+            lvPriorityEvents.Dock = DockStyle.Top;
+            lvPriorityEvents.Height = 120; // Reduced from 140
+            lvPriorityEvents.FullRowSelect = true;
+            
+            lvPriorityEvents.Columns.Add("Title", 180); // Slightly smaller
+            lvPriorityEvents.Columns.Add("Date", 70);
+            lvPriorityEvents.Columns.Add("Priority", 70);
+            lvPriorityEvents.Columns.Add("Category", 80);
+
+            pnlRight.Controls.Add(lvPriorityEvents);
+            pnlRight.Controls.Add(lblPriority);
+        }
+
+        private void CreateNotificationsSection()
+        {
+            var lblNotifications = new Label();
+            lblNotifications.Text = "📢 Recent Notifications";
+            lblNotifications.Dock = DockStyle.Top;
+            lblNotifications.Height = 25;
+            UIStyles.StyleBodyLabel(lblNotifications);
+            lblNotifications.Font = new Font(lblNotifications.Font, FontStyle.Bold);
+            lblNotifications.ForeColor = Color.DarkBlue;
+
+            txtNotifications = new TextBox();
+            txtNotifications.Dock = DockStyle.Top;
+            txtNotifications.Height = 70; // Reduced from 80
+            txtNotifications.Multiline = true;
+            txtNotifications.ReadOnly = true;
+            txtNotifications.ScrollBars = ScrollBars.Vertical;
+            txtNotifications.BackColor = Color.LightYellow;
+
+            pnlRight.Controls.Add(txtNotifications);
+            pnlRight.Controls.Add(lblNotifications);
+        }
+
+        private void CreateRecommendationsSection()
+        {
+            var lblRec = new Label();
+            lblRec.Text = "💡 Recommended Events";
+            lblRec.Dock = DockStyle.Top;
+            lblRec.Height = 25;
+            UIStyles.StyleBodyLabel(lblRec);
+            lblRec.Font = new Font(lblRec.Font, FontStyle.Bold);
+            lblRec.ForeColor = Color.DarkGreen;
+
+            lbRecommendations = new ListBox();
+            lbRecommendations.Dock = DockStyle.Top;
+            lbRecommendations.Height = 100; // Reduced from 120
+
+            pnlRight.Controls.Add(lbRecommendations);
+            pnlRight.Controls.Add(lblRec);
+        }
+
+        private void CreateRecentlyViewedSection()
+        {
+            var lblRecent = new Label();
+            lblRecent.Text = "👁️ Recently Viewed (Stack)";
+            lblRecent.Dock = DockStyle.Top;
+            lblRecent.Height = 25;
+            UIStyles.StyleBodyLabel(lblRecent);
+            lblRecent.Font = new Font(lblRecent.Font, FontStyle.Bold);
+            lblRecent.ForeColor = Color.Purple;
+
+            lbRecent = new ListBox();
+            lbRecent.Dock = DockStyle.Top;
+            lbRecent.Height = 90; // Reduced from 100
+
+            pnlRight.Controls.Add(lbRecent);
+            pnlRight.Controls.Add(lblRecent);
+        }
+
+        private void CreateBackButton()
+        {
+            btnBack = new Button();
+            btnBack.Text = "← Back to Main Menu";
+            btnBack.Dock = DockStyle.Bottom;
+            btnBack.Height = 35; // Slightly smaller
+            UIStyles.StyleGreyButton(btnBack);
+            pnlRight.Controls.Add(btnBack);
+        }
+
+        private void SetupEventHandlers()
+        {
+            // Simple event handlers
+            chkDate.CheckedChanged += ChkDate_CheckedChanged;
+            btnSearch.Click += BtnSearch_Click;
+            btnRefresh.Click += BtnRefresh_Click;
+            btnBack.Click += BtnBack_Click;
+            
+            lvEvents.DoubleClick += LvEvents_DoubleClick;
+            lvPriorityEvents.DoubleClick += LvPriorityEvents_DoubleClick;
+            lbRecommendations.DoubleClick += LbRecommendations_DoubleClick;
+            lbRecent.DoubleClick += LbRecent_DoubleClick;
+            
+            txtSearch.TextChanged += Search_Changed;
+            cbCategory.SelectedIndexChanged += Search_Changed;
+            cbSort.SelectedIndexChanged += Search_Changed;
+            dtpDate.ValueChanged += Search_Changed;
+            
+            this.Shown += EventsForm_Shown;
+        }
+
+        private void LoadInitialData()
+        {
+            LoadCategories();
+            var upcomingEvents = EventManager.Instance.GetUpcoming(60);
+            LoadEvents(upcomingEvents);
+            UpdateRecommendations();
+        }
+
+        // Event handlers
+        private void ChkDate_CheckedChanged(object sender, EventArgs e)
+        {
+            dtpDate.Enabled = chkDate.Checked;
+        }
+
+        private void BtnSearch_Click(object sender, EventArgs e)
+        {
+            DoSearch();
+        }
+
+        private void BtnRefresh_Click(object sender, EventArgs e)
+        {
+            RefreshAll();
+        }
+
+        private void BtnBack_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void Search_Changed(object sender, EventArgs e)
+        {
+            DoSearch();
+        }
+
+        private void EventsForm_Shown(object sender, EventArgs e)
+        {
+            PopulateRecentlyViewed(lbRecent);
+            LoadPriorityEvents();
+            LoadNotifications();
+        }
+
+        private void LvEvents_DoubleClick(object sender, EventArgs e)
+        {
+            if (lvEvents.SelectedItems.Count == 0) return;
+            var ev = lvEvents.SelectedItems[0].Tag as Event;
+            if (ev == null) return;
+
+            EventManager.Instance.PushRecentlyViewed(ev);
+            ShowEventDetails(ev);
+            RefreshRecentlyViewed();
+        }
+
+        private void LvPriorityEvents_DoubleClick(object sender, EventArgs e)
+        {
+            if (lvPriorityEvents.SelectedItems.Count == 0) return;
+            var ev = lvPriorityEvents.SelectedItems[0].Tag as Event;
+            if (ev == null) return;
+
+            EventManager.Instance.PushRecentlyViewed(ev);
+            ShowEventDetails(ev);
+            RefreshRecentlyViewed();
+        }
+
+        private void LbRecommendations_DoubleClick(object sender, EventArgs e)
+        {
+            if (lbRecommendations.SelectedItem is Event ev)
+            {
+                EventManager.Instance.PushRecentlyViewed(ev);
+                ShowEventDetails(ev);
+                RefreshRecentlyViewed();
+            }
+        }
+
+        private void LbRecent_DoubleClick(object sender, EventArgs e)
+        {
+            if (lbRecent.SelectedItem is Event evt)
+            {
+                ShowEventDetails(evt);
+            }
+        }
+
+        // Business logic methods
+        private void LoadCategories()
+        {
+            cbCategory.Items.Clear();
+            cbCategory.Items.Add("All");
+            foreach (var c in EventManager.Instance.GetCategories()) 
+            {
+                cbCategory.Items.Add(c);
+            }
+            cbCategory.SelectedIndex = 0;
+        }
+
+        private void LoadEvents(IEnumerable<Event> events)
+        {
+            lvEvents.Items.Clear();
+            foreach (var ev in events)
+            {
+                var dateStr = ev.Date.ToString("yyyy-MM-dd");
+                var lvi = new ListViewItem(new string[] { ev.Title, dateStr, ev.Category, ev.Location });
+                lvi.Tag = ev;
+                
+                // Color-code by priority
+                if (IsHighPriorityEvent(ev))
+                {
+                    lvi.BackColor = Color.LightCoral;
+                    lvi.ForeColor = Color.DarkRed;
+                }
+                else if (ev.Date <= DateTime.Today.AddDays(3))
+                {
+                    lvi.BackColor = Color.LightYellow;
+                }
+                
+                lvEvents.Items.Add(lvi);
+            }
+        }
+
+        private void LoadPriorityEvents()
+        {
+            lvPriorityEvents.Items.Clear();
+            foreach (var ev in EventManager.Instance.GetHighPriorityEvents())
+            {
+                var priority = GetPriorityText(ev);
+                var title = ev.Title.Length > 20 ? ev.Title.Substring(0, 17) + "..." : ev.Title; // Shorter truncation
+                var dateStr = ev.Date.ToString("MM/dd");
+                
+                var lvi = new ListViewItem(new string[] { title, dateStr, priority, ev.Category });
+                lvi.Tag = ev;
+                
+                // Color code by priority level
+                switch (priority)
+                {
+                    case "Critical":
+                        lvi.BackColor = Color.Red;
+                        lvi.ForeColor = Color.White;
+                        break;
+                    case "High":
+                        lvi.BackColor = Color.Orange;
+                        break;
+                    case "Urgent":
+                        lvi.BackColor = Color.Yellow;
+                        break;
+                }
+                
+                lvPriorityEvents.Items.Add(lvi);
+            }
+        }
+
+        private void LoadNotifications()
+        {
+            var notifications = EventManager.Instance.GetNotifications();
+            var notificationList = notifications.ToList();
+            
+            string notificationText;
+            if (notificationList.Count > 0)
+            {
+                var numberedNotifications = new List<string>();
+                // Limit to 3 notifications to fit in smaller space
+                var maxNotifications = Math.Min(3, notificationList.Count);
+                for (int i = 0; i < maxNotifications; i++)
+                {
+                    numberedNotifications.Add($"{i + 1}. {notificationList[i]}");
+                }
+                notificationText = string.Join("\r\n", numberedNotifications);
+                
+                // Show if there are more
+                if (notificationList.Count > 3)
+                {
+                    notificationText += $"\r\n... and {notificationList.Count - 3} more";
+                }
+            }
+            else
+            {
+                notificationText = "No new notifications.";
+            }
+            
+            txtNotifications.Text = notificationText;
+        }
+
+        private void RefreshAll()
+        {
+            LoadCategories();
+            DoSearch();
+            UpdateRecommendations();
+            LoadPriorityEvents();
+            LoadNotifications();
+        }
+
+        private void DoSearch()
+        {
+            var q = txtSearch.Text.Trim();
+            IEnumerable<Event> results;
+            
+            if (string.IsNullOrWhiteSpace(q))
+            {
+                results = EventManager.Instance.GetAllEvents();
+            }
+            else
+            {
+                results = EventManager.Instance.Search(q);
+            }
+
+            // Category filter
+            if (cbCategory.SelectedItem != null && cbCategory.SelectedItem.ToString() != "All")
+            {
+                var cat = cbCategory.SelectedItem.ToString();
+                var filteredResults = new List<Event>();
+                foreach (var ev in results)
+                {
+                    if (string.Equals(ev.Category, cat, StringComparison.OrdinalIgnoreCase))
+                    {
+                        filteredResults.Add(ev);
+                    }
+                }
+                results = filteredResults;
+            }
+
+            // Date filter
+            if (chkDate.Checked)
+            {
+                var d = dtpDate.Value.Date;
+                var filteredResults = new List<Event>();
+                foreach (var ev in results)
+                {
+                    if (ev.Date.Date == d)
+                    {
+                        filteredResults.Add(ev);
+                    }
+                }
+                results = filteredResults;
+            }
+
+            // Sorting
+            var resultsList = results.ToList();
+            switch (cbSort.SelectedIndex)
+            {
+                case 0: // Date ascending
+                    resultsList.Sort((x, y) => x.Date.CompareTo(y.Date));
+                    break;
+                case 1: // Date descending  
+                    resultsList.Sort((x, y) => y.Date.CompareTo(x.Date));
+                    break;
+                case 2: // Name A-Z
+                    resultsList.Sort((x, y) => string.Compare(x.Title, y.Title, StringComparison.OrdinalIgnoreCase));
+                    break;
+                case 3: // Category
+                    resultsList.Sort((x, y) => string.Compare(x.Category, y.Category, StringComparison.OrdinalIgnoreCase));
+                    break;
+                case 4: // Priority
+                    resultsList.Sort((x, y) => {
+                        int xPriority = IsHighPriorityEvent(x) ? 0 : 1;
+                        int yPriority = IsHighPriorityEvent(y) ? 0 : 1;
+                        int priorityCompare = xPriority.CompareTo(yPriority);
+                        return priorityCompare == 0 ? x.Date.CompareTo(y.Date) : priorityCompare;
+                    });
+                    break;
+            }
+
+            LoadEvents(resultsList);
+            
+            // Record search for recommendations
+            if (!string.IsNullOrWhiteSpace(q)) 
+            {
+                recService.AddSearch(q);
+            }
+            UpdateRecommendations();
+        }
+
+        private void ShowEventDetails(Event ev)
+        {
+            var priorityInfo = IsHighPriorityEvent(ev) ? $"\n⚠️ PRIORITY: {GetPriorityText(ev)}" : "";
+            var dateStr = ev.Date.ToString("yyyy-MM-dd");
+            var msg = $"{ev.Title}{priorityInfo}\n\n📅 Date: {dateStr}\n🏷️ Category: {ev.Category}\n📍 Location: {ev.Location}\n\n📝 Description:\n{ev.Description}";
+            MessageBox.Show(msg, "Event Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void UpdateRecommendations()
+        {
+            lbRecommendations.Items.Clear();
+            
+            var recentQueries = recService.GetRecent().ToList();
+            var recs = new List<Event>();
+            
+            foreach (var query in recentQueries)
+            {
+                var recommendations = EventManager.Instance.Recommend(query, 3);
+                foreach (var rec in recommendations)
+                {
+                    if (!recs.Contains(rec))
+                    {
+                        recs.Add(rec);
+                    }
+                }
+            }
+            
+            // Limit recommendations to fit in smaller space
+            var finalRecs = recs.Take(5).ToList();
+            if (finalRecs.Count == 0) 
+            {
+                finalRecs = EventManager.Instance.GetUpcoming(5).ToList();
+            }
+            
+            foreach (var r in finalRecs) 
+            {
+                lbRecommendations.Items.Add(r);
+            }
+        }
+
+        private void PopulateRecentlyViewed(ListBox lbRecentTarget)
+        {
+            lbRecentTarget.Items.Clear();
+            var recentEvents = EventManager.Instance.GetRecentlyViewed(4); // Reduced from 6
+            foreach (var r in recentEvents) 
+            {
+                lbRecentTarget.Items.Add(r);
+            }
+        }
+
+        private void RefreshRecentlyViewed()
+        {
+            PopulateRecentlyViewed(lbRecent);
+        }
+
+        private bool IsHighPriorityEvent(Event e)
+        {
+            string[] urgentCategories = { "Safety", "Utilities", "Roads", "Health" };
+            foreach (var category in urgentCategories)
+            {
+                if (string.Equals(e.Category, category, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+            return e.Date <= DateTime.Today.AddDays(3);
+        }
+
+        private string GetPriorityText(Event ev)
+        {
+            if (string.Equals(ev.Category, "Safety", StringComparison.OrdinalIgnoreCase)) return "Critical";
+            if (string.Equals(ev.Category, "Health", StringComparison.OrdinalIgnoreCase)) return "High";
+            if (string.Equals(ev.Category, "Utilities", StringComparison.OrdinalIgnoreCase)) return "High";
+            if (ev.Date <= DateTime.Today.AddDays(1)) return "Urgent";
+            if (ev.Date <= DateTime.Today.AddDays(3)) return "Medium";
+            return "Normal";
+        }
+    }
+}
+

@@ -1,0 +1,184 @@
+﻿using System;
+using System.Drawing;
+using System.IO;
+using System.Windows.Forms;
+using ThusanangReportApp.Services;
+
+namespace ThusanangReportApp.Forms
+{
+    public class MainMenuForm : Form
+    {
+        public MainMenuForm()
+        {
+            InitializeComponents();
+        }
+
+        private void InitializeComponents()
+        {
+            this.Text = "Thusanang Report App";
+            this.Size = new Size(900, 600);
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+
+            // Gradient background
+            UIStyles.ApplyGradientBackground(this);
+
+            // Load logo with error handling
+            var logo = new PictureBox
+            {
+                Size = new Size(60, 60),
+                Location = new Point(20, 10),
+                SizeMode = PictureBoxSizeMode.Zoom
+            };
+
+            try
+            {
+                string logoPath = Path.Combine(Application.StartupPath, "Resources", "SmallSquareLogo.jpg");
+                if (File.Exists(logoPath))
+                {
+                    logo.Image = Image.FromFile(logoPath);
+                }
+                else
+                {
+                    // Create a placeholder if image not found
+                    logo.BackColor = Color.LightBlue;
+                    logo.BorderStyle = BorderStyle.FixedSingle;
+                }
+            }
+            catch
+            {
+                // Fallback to placeholder
+                logo.BackColor = Color.LightBlue;
+                logo.BorderStyle = BorderStyle.FixedSingle;
+            }
+            this.Controls.Add(logo);
+
+            // Header text
+            var headerLabel = new Label
+            {
+                Text = "Thusanang Municipal Services",
+                AutoSize = true,
+                Location = new Point(100, 25)
+            };
+            UIStyles.StyleHeaderLabel(headerLabel);
+            this.Controls.Add(headerLabel);
+
+            // Subtitle
+            var subtitle = new Label
+            {
+                Text = "Connecting communities to their municipality.",
+                AutoSize = true,
+                Location = new Point(20, 90)
+            };
+            UIStyles.StyleBodyLabel(subtitle);
+            this.Controls.Add(subtitle);
+
+            // Card positions
+            int left = 20, top = 130, gap = 30;
+
+            // Load icons with error handling
+            string resPath = Path.Combine(Application.StartupPath, "Resources");
+            
+            Image reportIcon = LoadImageSafely(Path.Combine(resPath, "ReportIcon.png"));
+            Image eventIcon = LoadImageSafely(Path.Combine(resPath, "EventIcon.jpg"));
+            Image statusIcon = LoadImageSafely(Path.Combine(resPath, "StatusIcon.png"));
+
+            // Report Issues card
+            var reportCard = UIStyles.CreateCard(
+                "Report Issues",
+                "Log municipal issues like water leaks, potholes, or streetlights.",
+                reportIcon,
+                ColorTranslator.FromHtml("#1E88E5"));
+            reportCard.Location = new Point(left, top);
+            reportCard.Cursor = Cursors.Hand;
+            reportCard.Click += (s, e) => MessageBox.Show("Navigate to Report Issues page.", "Coming Soon");
+            this.Controls.Add(reportCard);
+
+            // Local Events card - NOW WITH PROPER NAVIGATION
+            var eventsCard = UIStyles.CreateCard(
+                "Local Events & Announcements",
+                "View community events, notices, and upcoming activities.",
+                eventIcon,
+                ColorTranslator.FromHtml("#43A047"));
+            eventsCard.Location = new Point(left + 280, top);
+            eventsCard.Cursor = Cursors.Hand;
+            eventsCard.Click += (s, e) => OpenEventsForm();
+            
+            // Add hover effect for better UX
+            eventsCard.MouseEnter += (s, e) => eventsCard.BackColor = Color.FromArgb(248, 255, 248);
+            eventsCard.MouseLeave += (s, e) => eventsCard.BackColor = UIStyles.CardBackground;
+            
+            this.Controls.Add(eventsCard);
+
+            // Status card
+            var statusCard = UIStyles.CreateCard(
+                "Service Request Status",
+                "Track progress of your reported municipal issues.",
+                statusIcon,
+                ColorTranslator.FromHtml("#E53935"));
+            statusCard.Location = new Point(left + 560, top);
+            statusCard.Cursor = Cursors.Hand;
+            statusCard.Click += (s, e) => MessageBox.Show("Navigate to Status page.", "Coming Soon");
+            this.Controls.Add(statusCard);
+
+            // Footer
+            var footer = new Label
+            {
+                Text = "© 2025 Thusanang Municipality | Designed by Rebone Motshegare",
+                AutoSize = true,
+                Location = new Point(20, 520),
+                Font = UIStyles.ItalicFont,
+                ForeColor = Color.DimGray
+            };
+            this.Controls.Add(footer);
+        }
+
+        private Image LoadImageSafely(string path)
+        {
+            try
+            {
+                if (File.Exists(path))
+                {
+                    return Image.FromFile(path);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Error loading image {path}: {ex.Message}");
+            }
+
+            // Return a simple placeholder bitmap
+            return CreatePlaceholderImage();
+        }
+
+        private Image CreatePlaceholderImage()
+        {
+            var bitmap = new Bitmap(48, 48);
+            using (var g = Graphics.FromImage(bitmap))
+            {
+                g.FillRectangle(Brushes.LightGray, 0, 0, 48, 48);
+                g.DrawRectangle(Pens.Gray, 0, 0, 47, 47);
+                g.DrawString("?", new Font("Arial", 20), Brushes.DarkGray, 15, 10);
+            }
+            return bitmap;
+        }
+
+        private void OpenEventsForm()
+        {
+            try
+            {
+                var eventsForm = new EventsForm();
+                eventsForm.ShowDialog(this); // Show as modal dialog
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error opening Events page: {ex.Message}\n\nDetails: {ex.GetType().Name}", 
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                
+                // Log the full exception for debugging
+                System.Diagnostics.Debug.WriteLine($"Full exception: {ex}");
+            }
+        }
+    }
+}
+

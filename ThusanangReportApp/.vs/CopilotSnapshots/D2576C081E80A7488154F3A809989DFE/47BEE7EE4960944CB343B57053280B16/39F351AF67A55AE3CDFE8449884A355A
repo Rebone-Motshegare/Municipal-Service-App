@@ -1,0 +1,201 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using ThusanangReportApp.Data;
+using ThusanangReportApp.Domain;
+using ThusanangReportApp.Services;
+
+namespace ThusanangReportApp.Forms
+{
+    // Events page: search, sort, filter, recommendations, recently viewed (stack)
+    public class EventsForm : Form
+    {
+        private TextBox txtSearch;
+        private ComboBox cbCategory;
+        private DateTimePicker dtpDate;
+        private CheckBox chkDate;
+        private ComboBox cbSort;
+        private ListView lvEvents;
+        private ListBox lbRecommendations;
+        private Button btnBack;
+        private RecommendationService recService = new();
+
+        public EventsForm()
+        {
+            InitializeComponent();
+            LoadCategories();
+            LoadEvents(EventManager.Instance.GetUpcoming(60)); // show upcoming
+            UpdateRecommendations();
+        }
+
+        private void InitializeComponent()
+        {
+            Text = "Local Events & Announcements";
+            Size = new Size(980, 640);
+            StartPosition = FormStartPosition.CenterParent;
+            UIStyles.ApplyGradientBackground(this);
+
+            // Top controls
+            var pnlTop = new Panel { Dock = DockStyle.Top, Height = 80 };
+            var lblSearch = new Label { Text = "Search:", Location = new Point(10, 28), AutoSize = true };
+            UIStyles.StyleBodyLabel(lblSearch);
+            txtSearch = new TextBox { Location = new Point(70, 24), Width = 300 };
+            var lblCat = new Label { Text = "Category:", Location = new Point(390, 28), AutoSize = true };
+            UIStyles.StyleBodyLabel(lblCat);
+            cbCategory = new ComboBox { Location = new Point(460, 24), Width = 150, DropDownStyle = ComboBoxStyle.DropDownList };
+
+            chkDate = new CheckBox { Text = "Filter by date", Location = new Point(630, 26), AutoSize = true };
+            dtpDate = new DateTimePicker { Location = new Point(730, 24), Width = 130, Format = DateTimePickerFormat.Short, Enabled = false };
+            chkDate.CheckedChanged += (s, e) => dtpDate.Enabled = chkDate.Checked;
+
+            cbSort = new ComboBox { Location = new Point(10, 50), Width = 200 };
+            cbSort.Items.AddRange(new string[] { "Sort by Date (asc)", "Sort by Date (desc)", "Sort by Name (A-Z)", "Sort by Category" });
+            cbSort.SelectedIndex = 0;
+
+            var btnSearch = new Button { Text = "Search", Location = new Point(880, 22), Size = new Size(80, 28) };
+            UIStyles.StylePrimaryButton(btnSearch);
+            btnSearch.Click += (s, e) => DoSearch();
+
+            pnlTop.Controls.AddRange(new Control[] { lblSearch, txtSearch, lblCat, cbCategory, chkDate, dtpDate, cbSort, btnSearch });
+            Controls.Add(pnlTop);
+
+            // Main panels
+            var pnlMain = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10) };
+
+            // Events list
+            lvEvents = new ListView { View = View.Details, FullRowSelect = true, Dock = DockStyle.Left, Width = 620 };
+            lvEvents.Columns.Add("Title", 260);
+            lvEvents.Columns.Add("Date", 120);
+            lvEvents.Columns.Add("Category", 120);
+            lvEvents.Columns.Add("Location", 120);
+            lvEvents.DoubleClick += LvEvents_DoubleClick;
+
+            // Right side: recommendations + recently viewed
+            var pnlRight = new Panel { Dock = DockStyle.Fill, Padding = new Padding(10) };
+            var lblRec = new Label { Text = "Recommended", Dock = DockStyle.Top, Height = 24 };
+            UIStyles.StyleBodyLabel(lblRec);
+            lbRecommendations = new ListBox { Dock = DockStyle.Top, Height = 240 };
+            lbRecommendations.DoubleClick += LbRecommendations_DoubleClick;
+
+            var lblRecent = new Label { Text = "Recently Viewed", Dock = DockStyle.Top, Height = 24 };
+            UIStyles.StyleBodyLabel(lblRecent);
+            var lbRecent = new ListBox { Dock = DockStyle.Top, Height = 120 };
+
+            btnBack = new Button { Text = "Back to Menu", Dock = DockStyle.Bottom, Height = 36 };
+            UIStyles.StyleGreyButton(btnBack);
+            btnBack.Click += (s, e) => this.Close();
+
+            pnlRight.Controls.Add(btnBack);
+            pnlRight.Controls.Add(lbRecent);
+            pnlRight.Controls.Add(lblRecent);
+            pnlRight.Controls.Add(lbRecommendations);
+            pnlRight.Controls.Add(lblRec);
+
+            pnlMain.Controls.Add(pnlRight);
+            pnlMain.Controls.Add(lvEvents);
+            Controls.Add(pnlMain);
+
+            // when sorting changes or search changes, update realtime
+            txtSearch.TextChanged += (s, e) => DoSearch();
+            cbCategory.SelectedIndexChanged += (s, e) => DoSearch();
+            cbSort.SelectedIndexChanged += (s, e) => DoSearch();
+            dtpDate.ValueChanged += (s, e) => DoSearch();
+            // populate recent list when shown
+            Shown += (s, e) => PopulateRecentlyViewed(lbRecent);
+        }
+
+        private void LoadCategories()
+        {
+            cbCategory.Items.Clear();
+            cbCategory.Items.Add("All");
+            foreach (var c in EventManager.Instance.GetCategories()) cbCategory.Items.Add(c);
+            cbCategory.SelectedIndex = 0;
+        }
+
+        private void LoadEvents(IEnumerable<Event> events)
+        {
+            lvEvents.Items.Clear();
+            foreach (var ev in events)
+            {
+                var lvi = new ListViewItem(new[] { ev.Title, ev.Date.ToString("yyyy-MM-dd"), ev.Category, ev.Location });
+                lvi.Tag = ev;
+                lvEvents.Items.Add(lvi);
+            }
+        }
+
+        private void DoSearch()
+        {
+            var q = txtSearch.Text.Trim();
+            IEnumerable<Event> results = string.IsNullOrWhiteSpace(q) ? EventManager.Instance.GetAllEvents() : EventManager.Instance.Search(q);
+
+            if (cbCategory.SelectedItem != null && cbCategory.SelectedItem.ToString() != "All")
+            {
+                var cat = cbCategory.SelectedItem.ToString();
+                results = results.Where(ev => string.Equals(ev.Category, cat, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (chkDate.Checked)
+            {
+                var d = dtpDate.Value.Date;
+                results = results.Where(ev => ev.Date.Date == d);
+            }
+
+            // sorting
+            switch (cbSort.SelectedIndex)
+            {
+                case 0: results = results.OrderBy(ev => ev.Date); break;
+                case 1: results = results.OrderByDescending(ev => ev.Date); break;
+                case 2: results = results.OrderBy(ev => ev.Title); break;
+                case 3: results = results.OrderBy(ev => ev.Category); break;
+            }
+
+            LoadEvents(results);
+            // record search for recommendations
+            if (!string.IsNullOrWhiteSpace(q)) recService.AddSearch(q);
+            UpdateRecommendations();
+        }
+
+        private void LvEvents_DoubleClick(object? sender, EventArgs e)
+        {
+            if (lvEvents.SelectedItems.Count == 0) return;
+            var ev = lvEvents.SelectedItems[0].Tag as Event;
+            if (ev == null) return;
+
+            // push to recently viewed
+            EventManager.Instance.PushRecentlyViewed(ev);
+            ShowEventDetails(ev);
+        }
+
+        private void LbRecommendations_DoubleClick(object? sender, EventArgs e)
+        {
+            if (lbRecommendations.SelectedItem is Event ev)
+            {
+                EventManager.Instance.PushRecentlyViewed(ev);
+                ShowEventDetails(ev);
+            }
+        }
+
+        private void ShowEventDetails(Event ev)
+        {
+            var msg = $"{ev.Title}\n\nDate: {ev.Date:yyyy-MM-dd}\nCategory: {ev.Category}\nLocation: {ev.Location}\n\n{ev.Description}";
+            MessageBox.Show(msg, "Event Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void UpdateRecommendations()
+        {
+            lbRecommendations.Items.Clear();
+            var recs = recService.GetRecent().SelectMany(q => EventManager.Instance.Recommend(q, 3)).Distinct().Take(10).ToList();
+            if (!recs.Any()) recs = EventManager.Instance.GetUpcoming(10).ToList();
+            foreach (var r in recs) lbRecommendations.Items.Add(r);
+        }
+
+        private void PopulateRecentlyViewed(ListBox lbRecent)
+        {
+            lbRecent.Items.Clear();
+            foreach (var r in EventManager.Instance.GetRecentlyViewed(5)) lbRecent.Items.Add(r);
+        }
+    }
+}
+

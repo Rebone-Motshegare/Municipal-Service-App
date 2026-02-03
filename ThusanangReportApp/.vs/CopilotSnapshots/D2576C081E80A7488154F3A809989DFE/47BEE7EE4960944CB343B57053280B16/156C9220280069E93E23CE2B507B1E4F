@@ -1,0 +1,132 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using ThusanangReportApp.Domain;
+
+namespace ThusanangReportApp.Data
+{
+    // Manages events using SortedDictionary, Dictionary and HashSet
+    public class EventManager
+    {
+        private readonly List<Event> allEvents = new();
+        private readonly SortedDictionary<DateTime, List<Event>> eventsByDate = new();
+        private readonly Dictionary<string, List<Event>> eventsByCategory = new(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> categories = new(StringComparer.OrdinalIgnoreCase);
+
+        // for "recently viewed" requirement: use a stack
+        private readonly Stack<Event> recentlyViewed = new();
+
+        public static EventManager Instance { get; } = new EventManager();
+
+        private EventManager()
+        {
+            SeedSampleEvents(); // add 15+ sample events
+        }
+
+        // add event
+        public void AddEvent(Event e)
+        {
+            if (e == null) return;
+            allEvents.Add(e);
+
+            var d = e.Date.Date;
+            if (!eventsByDate.ContainsKey(d)) eventsByDate[d] = new List<Event>();
+            eventsByDate[d].Add(e);
+
+            if (!eventsByCategory.ContainsKey(e.Category)) eventsByCategory[e.Category] = new List<Event>();
+            eventsByCategory[e.Category].Add(e);
+
+            categories.Add(e.Category);
+        }
+
+        // get all events sorted
+        public IEnumerable<Event> GetAllEvents() => allEvents.OrderBy(ev => ev.Date).ToList();
+
+        // upcoming events (today -> daysAhead)
+        public IEnumerable<Event> GetUpcoming(int daysAhead = 30)
+        {
+            var today = DateTime.Today;
+            var limit = today.AddDays(daysAhead);
+            return allEvents.Where(e => e.Date >= today && e.Date <= limit).OrderBy(e => e.Date).ToList();
+        }
+
+        // search by keywords
+        public IEnumerable<Event> Search(string q)
+        {
+            if (string.IsNullOrWhiteSpace(q)) return GetAllEvents();
+            var s = q.ToLowerInvariant();
+            return allEvents.Where(e =>
+                    e.Title.ToLower().Contains(s) ||
+                    e.Description.ToLower().Contains(s) ||
+                    e.Category.ToLower().Contains(s) ||
+                    e.Location.ToLower().Contains(s))
+                .OrderBy(e => e.Date);
+        }
+
+        // get category list
+        public IEnumerable<string> GetCategories() => categories.OrderBy(c => c);
+
+        // get by category
+        public IEnumerable<Event> GetByCategory(string category) =>
+            string.IsNullOrWhiteSpace(category) ? GetAllEvents()
+            : eventsByCategory.TryGetValue(category, out var list) ? list.OrderBy(e => e.Date) : Enumerable.Empty<Event>();
+
+        // Recommend: simple algorithm (category match, title match, fallback to upcoming)
+        public IEnumerable<Event> Recommend(string query, int max = 5)
+        {
+            if (string.IsNullOrWhiteSpace(query)) return GetUpcoming().Take(max);
+
+            var q = query.ToLowerInvariant();
+            var results = new List<Event>();
+
+            // category matches
+            foreach (var cat in categories)
+                if (cat.ToLowerInvariant().Contains(q))
+                    results.AddRange(GetByCategory(cat));
+
+            // keyword matches
+            results.AddRange(allEvents.Where(e => e.Title.ToLower().Contains(q) || e.Description.ToLower().Contains(q)));
+
+            // fallback
+            results.AddRange(GetUpcoming());
+
+            return results.Distinct().OrderBy(e => e.Date).Take(max);
+        }
+
+        // Mark recently viewed event (stack)
+        public void PushRecentlyViewed(Event e)
+        {
+            if (e == null) return;
+            recentlyViewed.Push(e);
+            // keep stack size reasonable
+            while (recentlyViewed.Count > 20) recentlyViewed.Pop();
+        }
+
+        public IEnumerable<Event> GetRecentlyViewed(int max = 5) => recentlyViewed.Take(max);
+
+        // seed 15+ sample events for demonstration
+        private void SeedSampleEvents()
+        {
+            // Add 18 sample events (dates distributed)
+            AddEvent(new Event { Title = "Community Clean-up", Date = DateTime.Today.AddDays(2), Category = "Environment", Description = "Neighbourhood clean-up", Location = "Central Park" });
+            AddEvent(new Event { Title = "Water Saving Workshop", Date = DateTime.Today.AddDays(4), Category = "Utilities", Description = "Home water saving tips", Location = "Community Hall" });
+            AddEvent(new Event { Title = "Road Maintenance Notice", Date = DateTime.Today.AddDays(6), Category = "Roads", Description = "Temporary road closure", Location = "Main Street" });
+            AddEvent(new Event { Title = "Recycling Drive", Date = DateTime.Today.AddDays(3), Category = "Environment", Description = "Drop-off recyclables", Location = "Recycling Centre" });
+            AddEvent(new Event { Title = "Municipal Budget Meeting", Date = DateTime.Today.AddDays(10), Category = "Community", Description = "Budget public consultation", Location = "Town Hall" });
+            AddEvent(new Event { Title = "Clinic Vaccination Day", Date = DateTime.Today.AddDays(5), Category = "Health", Description = "Free vaccinations", Location = "Local Clinic" });
+            AddEvent(new Event { Title = "Library Story Time", Date = DateTime.Today.AddDays(7), Category = "Education", Description = "Kids story hour", Location = "Public Library" });
+            AddEvent(new Event { Title = "Senior Social", Date = DateTime.Today.AddDays(8), Category = "Community", Description = "Social for seniors", Location = "Community Center" });
+            AddEvent(new Event { Title = "Electricity Upgrade", Date = DateTime.Today.AddDays(12), Category = "Utilities", Description = "Scheduled power maintenance", Location = "Various Suburbs" });
+            AddEvent(new Event { Title = "School Sports Day", Date = DateTime.Today.AddDays(9), Category = "Education", Description = "Annual sports", Location = "High School Grounds" });
+            AddEvent(new Event { Title = "Youth Coding Workshop", Date = DateTime.Today.AddDays(11), Category = "Education", Description = "Intro to coding", Location = "Tech Hub" });
+            AddEvent(new Event { Title = "Market Day", Date = DateTime.Today.AddDays(1), Category = "Business", Description = "Local vendors market", Location = "Market Square" });
+            AddEvent(new Event { Title = "Fire Safety Talk", Date = DateTime.Today.AddDays(14), Category = "Safety", Description = "Fire prevention", Location = "Fire Station" });
+            AddEvent(new Event { Title = "Street Light Repair", Date = DateTime.Today.AddDays(13), Category = "Roads", Description = "Streetlight replacements", Location = "3rd Ave" });
+            AddEvent(new Event { Title = "Food Drive", Date = DateTime.Today.AddDays(15), Category = "Charity", Description = "Donate canned goods", Location = "Community Hall" });
+            AddEvent(new Event { Title = "Small Business Fair", Date = DateTime.Today.AddDays(16), Category = "Business", Description = "Local entrepreneurs", Location = "Exhibition Grounds" });
+            AddEvent(new Event { Title = "Tree Planting", Date = DateTime.Today.AddDays(18), Category = "Environment", Description = "Planting trees for shade", Location = "Riverside" });
+            AddEvent(new Event { Title = "Mental Health Workshop", Date = DateTime.Today.AddDays(20), Category = "Health", Description = "Wellness and support", Location = "Clinic Hall" });
+        }
+    }
+}
+

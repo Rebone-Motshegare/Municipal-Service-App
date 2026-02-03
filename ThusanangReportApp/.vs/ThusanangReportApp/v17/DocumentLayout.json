@@ -1,0 +1,521 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\servicerequeststatusform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\servicerequeststatusform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\quick_reference.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:quick_reference.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\data\\trees\\servicerequestminheap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:data\\trees\\servicerequestminheap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\data\\issuestore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:data\\issuestore.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\data\\servicerequestmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:data\\servicerequestmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\domain\\issue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:domain\\issue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\data\\trees\\servicerequestgraph.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:data\\trees\\servicerequestgraph.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\data\\trees\\servicerequestbst.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:data\\trees\\servicerequestbst.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\forms\\servicerequeststatusform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\servicerequeststatusform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\data\\eventmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:data\\eventmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\forms\\eventsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\eventsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\eventsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\eventsform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\eventsform.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\eventsform.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\services\\uistyles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:services\\uistyles.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\services\\recommendationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:services\\recommendationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\mainmenuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\mainmenuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\eventsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\eventsform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\domain\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:domain\\event.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\forms\\mainmenuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\mainmenuform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\mainmenuform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\mainmenuform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\mainmenuform.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\mainmenuform.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\resources\\eventicon.jpg||{177559E0-D141-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:resources\\eventicon.jpg||{177559E0-D141-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\thusanangreportapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:thusanangreportapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\domain\\servicerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:domain\\servicerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\servicerequeststatusform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\servicerequeststatusform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|c:\\users\\siyabonga\\downloads\\thusanangreportapp\\thusanangreportapp\\forms\\servicerequeststatusform.resx||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{2238B252-C5F6-4690-8647-D82B0716231E}|ThusanangReportApp.csproj|solutionrelative:forms\\servicerequeststatusform.resx||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e1b7d1f8-9b3c-49b1-8f4f-bfc63a88835d}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPkCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-11-09T20:53:56.846Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ServiceRequestMinHeap.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\Trees\\ServiceRequestMinHeap.cs",
+              "RelativeDocumentMoniker": "Data\\Trees\\ServiceRequestMinHeap.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\Trees\\ServiceRequestMinHeap.cs",
+              "RelativeToolTip": "Data\\Trees\\ServiceRequestMinHeap.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:32:00.016Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IssueStore.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\IssueStore.cs",
+              "RelativeDocumentMoniker": "Data\\IssueStore.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\IssueStore.cs",
+              "RelativeToolTip": "Data\\IssueStore.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:18:33.601Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "QUICK_REFERENCE.md",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\QUICK_REFERENCE.md",
+              "RelativeDocumentMoniker": "QUICK_REFERENCE.md",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\QUICK_REFERENCE.md",
+              "RelativeToolTip": "QUICK_REFERENCE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-11-09T17:40:24.589Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ServiceRequestStatusForm.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\ServiceRequestStatusForm.cs",
+              "RelativeDocumentMoniker": "Forms\\ServiceRequestStatusForm.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\ServiceRequestStatusForm.cs",
+              "RelativeToolTip": "Forms\\ServiceRequestStatusForm.cs",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAmwOcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:34:28.5Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Issue.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Domain\\Issue.cs",
+              "RelativeDocumentMoniker": "Domain\\Issue.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Domain\\Issue.cs",
+              "RelativeToolTip": "Domain\\Issue.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:17:40.118Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{588470cc-84f8-4a57-9ac4-86bca0625ff4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ServiceRequestManager.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\ServiceRequestManager.cs",
+              "RelativeDocumentMoniker": "Data\\ServiceRequestManager.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\ServiceRequestManager.cs",
+              "RelativeToolTip": "Data\\ServiceRequestManager.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAANEBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:33:26.027Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{f4fc5ff1-28ef-4b04-ad02-6b298310ccc7}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:4:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ServiceRequestBST.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\Trees\\ServiceRequestBST.cs",
+              "RelativeDocumentMoniker": "Data\\Trees\\ServiceRequestBST.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\Trees\\ServiceRequestBST.cs",
+              "RelativeToolTip": "Data\\Trees\\ServiceRequestBST.cs",
+              "ViewState": "AgIAANgAAAAAAAAAAAAEwGgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:31:41.122Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ServiceRequestGraph.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\Trees\\ServiceRequestGraph.cs",
+              "RelativeDocumentMoniker": "Data\\Trees\\ServiceRequestGraph.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\Trees\\ServiceRequestGraph.cs",
+              "RelativeToolTip": "Data\\Trees\\ServiceRequestGraph.cs",
+              "ViewState": "AgIAACQBAAAAAAAAAIA0wDIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:32:28.591Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ServiceRequestStatusForm.resx",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\ServiceRequestStatusForm.resx",
+              "RelativeDocumentMoniker": "Forms\\ServiceRequestStatusForm.resx",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\ServiceRequestStatusForm.resx",
+              "RelativeToolTip": "Forms\\ServiceRequestStatusForm.resx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAD0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2025-11-09T17:35:36.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ServiceRequestStatusForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\ServiceRequestStatusForm.Designer.cs",
+              "RelativeDocumentMoniker": "Forms\\ServiceRequestStatusForm.Designer.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\ServiceRequestStatusForm.Designer.cs",
+              "RelativeToolTip": "Forms\\ServiceRequestStatusForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:35:20.753Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ServiceRequest.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Domain\\ServiceRequest.cs",
+              "RelativeDocumentMoniker": "Domain\\ServiceRequest.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Domain\\ServiceRequest.cs",
+              "RelativeToolTip": "Domain\\ServiceRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:31:16.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "EventManager.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\EventManager.cs",
+              "RelativeDocumentMoniker": "Data\\EventManager.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Data\\EventManager.cs",
+              "RelativeToolTip": "Data\\EventManager.cs",
+              "ViewState": "AgIAABoBAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:18:11.093Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "EventsForm.resx",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\EventsForm.resx",
+              "RelativeDocumentMoniker": "Forms\\EventsForm.resx",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\EventsForm.resx",
+              "RelativeToolTip": "Forms\\EventsForm.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2025-10-14T16:40:24.066Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "EventsForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\EventsForm.Designer.cs",
+              "RelativeDocumentMoniker": "Forms\\EventsForm.Designer.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\EventsForm.Designer.cs",
+              "RelativeToolTip": "Forms\\EventsForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T21:23:51.722Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:51:22.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "UIStyles.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Services\\UIStyles.cs",
+              "RelativeDocumentMoniker": "Services\\UIStyles.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Services\\UIStyles.cs",
+              "RelativeToolTip": "Services\\UIStyles.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:19:09.939Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "RecommendationService.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Services\\RecommendationService.cs",
+              "RelativeDocumentMoniker": "Services\\RecommendationService.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Services\\RecommendationService.cs",
+              "RelativeToolTip": "Services\\RecommendationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:19:41.415Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MainMenuForm.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\MainMenuForm.cs",
+              "RelativeDocumentMoniker": "Forms\\MainMenuForm.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\MainMenuForm.cs",
+              "RelativeToolTip": "Forms\\MainMenuForm.cs",
+              "ViewState": "AgIAAMkAAAAAAAAAAABBwAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-14T16:53:46.566Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "EventsForm.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\EventsForm.cs",
+              "RelativeDocumentMoniker": "Forms\\EventsForm.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\EventsForm.cs",
+              "RelativeToolTip": "Forms\\EventsForm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:20:42.11Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Event.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Domain\\Event.cs",
+              "RelativeDocumentMoniker": "Domain\\Event.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Domain\\Event.cs",
+              "RelativeToolTip": "Domain\\Event.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T07:16:56.509Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "MainMenuForm.resx",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\MainMenuForm.resx",
+              "RelativeDocumentMoniker": "Forms\\MainMenuForm.resx",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\MainMenuForm.resx",
+              "RelativeToolTip": "Forms\\MainMenuForm.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2025-10-14T19:59:11.357Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "MainMenuForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\MainMenuForm.Designer.cs",
+              "RelativeDocumentMoniker": "Forms\\MainMenuForm.Designer.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\MainMenuForm.Designer.cs",
+              "RelativeToolTip": "Forms\\MainMenuForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-14T16:52:21.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "EventIcon.jpg - Bitmap [1200x1200, 24 bit, JPG]",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Resources\\EventIcon.jpg",
+              "RelativeDocumentMoniker": "Resources\\EventIcon.jpg",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Resources\\EventIcon.jpg - Bitmap [1200x1200, 24 bit, JPG]",
+              "RelativeToolTip": "Resources\\EventIcon.jpg - Bitmap [1200x1200, 24 bit, JPG]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001533|",
+              "WhenOpened": "2025-10-13T07:48:46.56Z",
+              "EditorCaption": " - Bitmap [1200x1200, 24 bit, JPG]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ThusanangReportApp.csproj",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\ThusanangReportApp.csproj",
+              "RelativeDocumentMoniker": "ThusanangReportApp.csproj",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\ThusanangReportApp.csproj",
+              "RelativeToolTip": "ThusanangReportApp.csproj",
+              "ViewState": "AgIAAA8AAAAAAAAAAABBwBAAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-10-13T07:14:32.474Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ServiceRequestStatusForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\ServiceRequestStatusForm.cs",
+              "RelativeDocumentMoniker": "Forms\\ServiceRequestStatusForm.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\ServiceRequestStatusForm.cs [Design]",
+              "RelativeToolTip": "Forms\\ServiceRequestStatusForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-09T17:38:24.706Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "EventsForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\EventsForm.cs",
+              "RelativeDocumentMoniker": "Forms\\EventsForm.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\EventsForm.cs [Design]",
+              "RelativeToolTip": "Forms\\EventsForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-13T16:12:29.935Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "MainMenuForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\MainMenuForm.cs",
+              "RelativeDocumentMoniker": "Forms\\MainMenuForm.cs",
+              "ToolTip": "C:\\Users\\Siyabonga\\Downloads\\ThusanangReportApp\\ThusanangReportApp\\Forms\\MainMenuForm.cs [Design]",
+              "RelativeToolTip": "Forms\\MainMenuForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-14T16:52:19.337Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

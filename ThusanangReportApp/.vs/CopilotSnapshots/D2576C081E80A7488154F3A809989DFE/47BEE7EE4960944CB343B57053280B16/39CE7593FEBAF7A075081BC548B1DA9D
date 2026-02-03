@@ -1,0 +1,125 @@
+﻿using System;
+using System.Drawing;
+using System.IO;
+using System.Windows.Forms;
+using ThusanangReportApp.Services;
+
+namespace ThusanangReportApp.Forms
+{
+    public class MainMenuForm : Form
+    {
+        public MainMenuForm()
+        {
+            InitializeComponents();
+        }
+
+        private void InitializeComponents()
+        {
+            this.Text = "Thusanang Report App";
+            this.Size = new Size(900, 600);
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.DoubleBuffered = true;
+
+            // Gradient background
+            UIStyles.ApplyGradientBackground(this);
+
+            // Load logo
+            string logoPath = Path.Combine(Application.StartupPath, "Resources", "SmallSquareLogo.jpg");
+            var logo = new PictureBox
+            {
+                Image = Image.FromFile(logoPath),
+                Size = new Size(60, 60),
+                Location = new Point(20, 10),
+                SizeMode = PictureBoxSizeMode.Zoom
+            };
+            this.Controls.Add(logo);
+
+            // Header text
+            var headerLabel = new Label
+            {
+                Text = "Thusanang Municipal Services",
+                AutoSize = true,
+                Location = new Point(100, 25)
+            };
+            UIStyles.StyleHeaderLabel(headerLabel);
+            this.Controls.Add(headerLabel);
+
+            // Subtitle
+            var subtitle = new Label
+            {
+                Text = "Connecting communities to their municipality.",
+                AutoSize = true,
+                Location = new Point(20, 90)
+            };
+            UIStyles.StyleBodyLabel(subtitle);
+            this.Controls.Add(subtitle);
+
+            // Card positions
+            int left = 20, top = 130, gap = 30;
+
+            // Load icons
+            string resPath = Path.Combine(Application.StartupPath, "Resources");
+            Image reportIcon = Image.FromFile(Path.Combine(resPath, "ReportIcon.png"));
+            Image eventIcon = Image.FromFile(Path.Combine(resPath, "EventIcon.jpg"));
+            Image statusIcon = Image.FromFile(Path.Combine(resPath, "StatusIcon.png"));
+
+            // Report Issues card
+            var reportCard = UIStyles.CreateCard(
+                "Report Issues",
+                "Log municipal issues like water leaks, potholes, or streetlights.",
+                reportIcon,
+                ColorTranslator.FromHtml("#1E88E5"));
+            reportCard.Location = new Point(left, top);
+            reportCard.Cursor = Cursors.Hand;
+            reportCard.Click += (s, e) => MessageBox.Show("Navigate to Report Issues page.");
+            this.Controls.Add(reportCard);
+
+            // Local Events card - NOW WITH PROPER NAVIGATION
+            var eventsCard = UIStyles.CreateCard(
+                "Local Events & Announcements",
+                "View community events, notices, and upcoming activities.",
+                eventIcon,
+                ColorTranslator.FromHtml("#43A047"));
+            eventsCard.Location = new Point(left + 280, top);
+            eventsCard.Cursor = Cursors.Hand;
+            eventsCard.Click += (s, e) => OpenEventsForm();
+            this.Controls.Add(eventsCard);
+
+            // Status card
+            var statusCard = UIStyles.CreateCard(
+                "Service Request Status",
+                "Track progress of your reported municipal issues.",
+                statusIcon,
+                ColorTranslator.FromHtml("#E53935"));
+            statusCard.Location = new Point(left + 560, top);
+            statusCard.Cursor = Cursors.Hand;
+            statusCard.Click += (s, e) => MessageBox.Show("Navigate to Status page.");
+            this.Controls.Add(statusCard);
+
+            // Footer
+            var footer = new Label
+            {
+                Text = "© 2025 Thusanang Municipality | Designed by Rebone Motshegare",
+                AutoSize = true,
+                Location = new Point(20, 520),
+                Font = UIStyles.ItalicFont,
+                ForeColor = Color.DimGray
+            };
+            this.Controls.Add(footer);
+        }
+
+        private void OpenEventsForm()
+        {
+            try
+            {
+                var eventsForm = new EventsForm();
+                eventsForm.ShowDialog(this); // Show as modal dialog
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error opening Events page: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}
+

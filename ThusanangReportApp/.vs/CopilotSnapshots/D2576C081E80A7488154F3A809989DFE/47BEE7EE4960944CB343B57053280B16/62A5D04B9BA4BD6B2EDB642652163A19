@@ -1,0 +1,21 @@
+﻿using System;
+using System.Windows.Forms;
+using ThusanangReportApp.Forms;
+//Dotnet-Bot. (n.d.). .NET API browser. Microsoft Learn. https://learn.microsoft.com/en-us/dotnet/api/
+using ThusanangReportApp.Data;
+
+namespace ThusanangReportApp
+{
+    static class Program
+    {
+        [STAThread]
+        static void Main()
+        {
+            ApplicationConfiguration.Initialize(); // .NET 6+ Windows Forms default
+            // Create shared stores/managers
+            var issueStore = new IssueStore();
+            var _ = Data.EventManager.Instance; // ensure seeded
+            Application.Run(new MainMenuForm());
+        }
+    }
+}
